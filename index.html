@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JANEWAI — a curated research assistant for immunology literature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Piazzolla:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EFEAE0;
+    --paper-raised: #F7F4EC;
+    --ink: #1C2321;
+    --ink-soft: #4A5250;
+    --indigo: #23395B;
+    --teal: #3F6C61;
+    --amber: #B6742A;
+    --rule: #D8D1C0;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3{
+    font-family: 'Piazzolla', serif;
+    font-weight: 500;
+    margin: 0;
+    color: var(--ink);
+  }
+  a{ color: inherit; }
+  .wrap{
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---- Header ---- */
+  header{
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .brand{
+    display:flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-name{
+    font-family: 'Piazzolla', serif;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 0.01em;
+  }
+  .brand-tag{
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  /* ---- Hero ---- */
+  .hero{
+    padding: 72px 0 56px;
+  }
+  .hero h1{
+    font-size: 44px;
+    line-height: 1.18;
+    max-width: 13ch;
+  }
+  .hero p.lede{
+    margin-top: 22px;
+    max-width: 56ch;
+    font-size: 18px;
+    color: var(--ink-soft);
+  }
+  .cta-row{
+    margin-top: 34px;
+    display:flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 3px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+  }
+  .btn-primary{
+    background: var(--indigo);
+    color: var(--paper-raised);
+  }
+  .btn-primary:hover{ background: #1a2c48; }
+  .btn-secondary{
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .btn-secondary:hover{ background: rgba(28,35,33,0.06); }
+
+  /* ---- Pipeline diagram ---- */
+  .pipeline{
+    padding: 8px 0 64px;
+  }
+  .pipeline-row{
+    display:flex;
+    align-items:stretch;
+    gap: 0;
+    margin-top: 28px;
+  }
+  .step{
+    flex: 1;
+    padding: 22px 20px;
+    background: var(--paper-raised);
+    border: 1px solid var(--rule);
+  }
+  .step + .step{ border-left: none; }
+  .step:first-child{ border-radius: 4px 0 0 4px; }
+  .step:last-child{ border-radius: 0 4px 4px 0; }
+  .step-num{
+    font-family: 'Piazzolla', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--teal);
+  }
+  .step h3{
+    font-size: 19px;
+    margin-top: 6px;
+  }
+  .step p{
+    margin: 8px 0 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .arrow{
+    display:flex;
+    align-items:center;
+    padding: 0 6px;
+    color: var(--rule);
+    font-size: 20px;
+  }
+  @media (max-width: 720px){
+    .pipeline-row{ flex-direction: column; }
+    .arrow{ transform: rotate(90deg); padding: 4px 0; align-self: center; }
+    .step, .step:first-child, .step:last-child{ border-radius: 4px; border-left: 1px solid var(--rule); }
+  }
+
+  /* ---- Access section ---- */
+  .access{
+    padding: 8px 0 64px;
+    border-top: 1px solid var(--rule);
+  }
+  .access h2{
+    font-size: 26px;
+    padding-top: 56px;
+  }
+  .access-grid{
+    margin-top: 28px;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  @media (max-width: 720px){
+    .access-grid{ grid-template-columns: 1fr; }
+  }
+  .access-col h3{
+    font-size: 18px;
+  }
+  .access-col p{
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin: 10px 0 18px;
+  }
+  .file-note{
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+  code{
+    background: rgba(63,108,97,0.12);
+    color: var(--teal);
+    padding: 1px 6px;
+    border-radius: 3px;
+    font-size: 0.92em;
+  }
+
+  /* ---- About ---- */
+  .about{
+    padding: 8px 0 72px;
+    border-top: 1px solid var(--rule);
+  }
+  .about h2{
+    font-size: 26px;
+    padding-top: 56px;
+  }
+  .about p{
+    max-width: 62ch;
+    margin-top: 18px;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+  .about p strong{
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  footer{
+    border-top: 1px solid var(--rule);
+    padding: 28px 0 40px;
+  }
+  footer p{
+    margin:0;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap brand">
+    <span class="brand-name">JANEWAI</span>
+    <span class="brand-tag">Research assistant for immunology literature</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Ask the papers that actually matter.</h1>
+    <p class="lede">JANEWAI curates foundational immunology papers and answers questions from them directly — citing the source paper every time, instead of guessing which journal to trust.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="JANEWAI.ipynb" download>Download the notebook</a>
+      <a class="btn btn-secondary" href="https://colab.research.google.com/drive/1qiHPRtWQMJ0pIv-5iYE9dzuCBEbF1rDd" target="_blank" rel="noopener">Launch in Colab</a>
+    </div>
+  </div>
+</section>
+
+<section class="pipeline">
+  <div class="wrap">
+    <h2 style="font-size:26px;">How it works</h2>
+    <div class="pipeline-row">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h3>Curate</h3>
+        <p>Foundational, peer-reviewed papers only — the ones that actually shaped the field, not whatever a low-bar journal published this week.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h3>Embed</h3>
+        <p>Each paper is chunked and encoded into a searchable index, with its citation attached to every chunk — not guessed at query time.</p>
+      </div>
+      <div class="arrow">→</div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h3>Ask</h3>
+        <p>Type a question in plain language. The answer comes back grounded in the actual text, with the source paper named.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="access">
+  <div class="wrap">
+    <h2>Two ways to use it</h2>
+    <div class="access-grid">
+      <div class="access-col">
+        <h3>Run it yourself</h3>
+        <p>The notebook is real, working code — open it, connect it to your own curated library of papers, and start asking questions. No installation beyond a Google account.</p>
+        <a class="btn btn-secondary" href="JANEWAI.ipynb" download>Download <code>JANEWAI.ipynb</code></a>
+        <p class="file-note">Runs in Google Colab. Requires your own paper library and a Google Drive account.</p>
+      </div>
+      <div class="access-col">
+        <h3>Open the working copy</h3>
+        <p>See it live, already connected to a curated corpus of foundational immunology papers, answering questions with citations.</p>
+        <a class="btn btn-secondary" href="https://colab.research.google.com/drive/1qiHPRtWQMJ0pIv-5iYE9dzuCBEbF1rDd" target="_blank" rel="noopener">Open the platform</a>
+        <p class="file-note">Hosted on Google Colab. Free, personal-research use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p><strong>JANEWAI</strong> is a personal research tool built by Kenneth M. Murphy — professor of pathology and immunology at Washington University in St. Louis, and author of <em>Janeway's Immunobiology</em> — to query the papers that actually built the field of immunology, rather than the flood of new ones that don't. It is free, and offered for research and educational use.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>JANEWAI — Kenneth M. Murphy, Washington University in St. Louis</p>
+  </div>
+</footer>
+
+</body>
+</html>
